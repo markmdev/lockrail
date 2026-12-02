@@ -1,0 +1,138 @@
+{
+  "director": "A",
+  "seeds": 200,
+  "safety": {
+    "violations": {},
+    "schedulesWithViolations": 0,
+    "nondeterministicSchedules": 0,
+    "nondeterministicReplays": 0,
+    "runsEndingOffTarget": 0,
+    "storeWritesOutsideResults": 0,
+    "pass": true
+  },
+  "shape": {
+    "beats": {
+      "min": 17,
+      "mean": 17.11,
+      "max": 18
+    },
+    "minWindowMs": 700,
+    "openingMinWindowMs": 1400,
+    "firstLockMs": {
+      "max": 2000
+    },
+    "lastGateMs": {
+      "max": 59390
+    },
+    "templateShare": {
+      "clean": 0.2064,
+      "feint-same": 0.1754,
+      "feint-cross": 0.394,
+      "split": 0.1494,
+      "late-bait": 0.0748
+    },
+    "firstMovementIsCommit": 0.5313
+  },
+  "policies": [
+    {
+      "policy": "first-move-guesser",
+      "label": "First-movement guesser: hears the lock tick, slams the side that moved first",
+      "correctRate": {
+        "mean": 0.5028,
+        "p10": 0.4118,
+        "p50": 0.5294,
+        "p90": 0.5882,
+        "min": 0.3333
+      },
+      "score": {
+        "mean": 1004.4,
+        "p10": 725,
+        "p50": 1000,
+        "p90": 1275
+      },
+      "outcomeShare": {
+        "stopped": 0.5028,
+        "spare-save": 0,
+        "bit-fake": 0,
+        "too-early": 0,
+        "wrong-gate": 0.4411,
+        "breached": 0.0561
+      }
+    },
+    {
+      "policy": "onset-guesser",
+      "label": "Impatient guesser: slams the side that moved first as soon as it moves",
+      "correctRate": {
+        "mean": 0.0052,
+        "p10": 0,
+        "p50": 0,
+        "p90": 0,
+        "min": 0
+      },
+      "score": {
+        "mean": 9,
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+      },
+      "outcomeShare": {
+        "stopped": 0.0053,
+        "spare-save": 0,
+        "bit-fake": 0.6323,
+        "too-early": 0.3593,
+        "wrong-gate": 0.0032,
+        "breached": 0
+      }
+    },
+    {
+      "policy": "cue-reader",
+      "label": "Novice cue reader: waits for the lock, lognormal reaction (median 520 ms, sigma 0.3)",
+      "correctRate": {
+        "mean": 0.9557,
+        "p10": 0.8824,
+        "p50": 0.9412,
+        "p90": 1,
+        "min": 0.8235
+      },
+      "score": {
+        "mean": 2913.8,
+        "p10": 2550,
+        "p50": 2950,
+        "p90": 3150
+      },
+      "outcomeShare": {
+        "stopped": 0.9556,
+        "spare-save": 0,
+        "bit-fake": 0,
+        "too-early": 0,
+        "wrong-gate": 0,
+        "breached": 0.0444
+      }
+    },
+    {
+      "policy": "near-perfect",
+      "label": "Near-perfect cue reader: waits for the lock, 170–230 ms reaction",
+      "correctRate": {
+        "mean": 1,
+        "p10": 1,
+        "p50": 1,
+        "p90": 1,
+        "min": 1
+      },
+      "score": {
+        "mean": 3171,
+        "p10": 3150,
+        "p50": 3150,
+        "p90": 3350
+      },
+      "outcomeShare": {
+        "stopped": 1,
+        "spare-save": 0,
+        "bit-fake": 0,
+        "too-early": 0,
+        "wrong-gate": 0,
+        "breached": 0
+      }
+    }
+  ]
+}

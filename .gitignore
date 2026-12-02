@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.proof/
+.verify-tmp/
+*.log
+.DS_Store
+.wrangler/

@@ -1,0 +1,27 @@
+{
+  "name": "lockrail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lockrail: read the bluff, slam the right gate. A 60-second booth arcade game.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.core.json",
+    "build": "npm run typecheck && vite build",
+    "test": "node --test test/*.test.ts",
+    "eval": "node scripts/eval-directors.ts",
+    "eval:tuning": "node scripts/eval-directors.ts --tuning",
+    "kiosk": "node serve.mjs",
+    "verify": "node scripts/verify-booth.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}
